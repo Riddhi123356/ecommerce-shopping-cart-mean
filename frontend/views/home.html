@@ -1,0 +1,66 @@
+<!-- Home: Product Listing -->
+<div class="page">
+
+  <h2 class="page-title" ng-if="!isAdmin()">All Products</h2>
+  <h2 class="page-title" ng-if="isAdmin()">
+    All Products
+    <span style="font-size:0.8rem; color:var(--primary); font-weight:500;">(Admin View)</span>
+  </h2>
+
+  <!-- Filters -->
+  <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+    <input type="text" ng-model="searchQuery" placeholder="Search products..." style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.95rem;">
+    <select ng-model="selectedCategory" style="padding: 10px; min-width: 180px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.95rem; background: var(--surface); cursor: pointer;">
+      <option value="">All Categories</option>
+      <option ng-repeat="cat in categories" value="{{cat}}">{{cat}}</option>
+    </select>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+
+    <div class="product-card" ng-repeat="p in products | filter:filterProducts">
+
+      <img ng-src="{{p.imageUrl || 'https://placehold.co/400x240/f0f0ea/aaa?text=Product'}}"
+           alt="{{p.name}}">
+
+      <div class="card-body">
+        <div class="card-category">{{p.category}}</div>
+        <div class="card-name" title="{{p.name}}">{{p.name}}</div>
+        <div class="card-price">₹{{p.price}}</div>
+        <div class="card-stock">{{p.stock}} in stock</div>
+
+        <!-- ── User: not in cart → Add to Cart button ────────── -->
+        <button class="btn btn-primary"
+                ng-if="!isAdmin() && !cartMap[p._id]"
+                ng-click="addToCart(p)">
+          Add to Cart
+        </button>
+
+        <!-- ── User: already in cart → qty stepper ───────────── -->
+        <div class="card-qty-stepper"
+             ng-if="!isAdmin() && cartMap[p._id]">
+          <button class="qty-btn" ng-click="decreaseQty(p)">−</button>
+          <span class="qty-val">{{cartMap[p._id]}}</span>
+          <button class="qty-btn" ng-click="increaseQty(p)">+</button>
+        </div>
+
+        <!-- ── Admin: edit and delete buttons ────────────────── -->
+        <div ng-if="isAdmin()">
+          <button class="btn btn-warning" ng-click="editProductPage(p)">Edit</button>
+          <button class="btn btn-danger"  ng-click="deleteProduct(p._id)">Delete</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty state -->
+    <p ng-if="products.length === 0"
+       style="color:var(--muted); grid-column:1/-1;">
+      No products found.
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,55 @@
+<!-- Cart Page -->
+<div class="cart-page">
+
+  <h2>Your Cart</h2>
+
+  <!-- Cart Items -->
+  <div ng-if="cart.length > 0">
+
+    <div class="cart-item" ng-repeat="item in cart">
+
+      <img ng-src="{{item.imageUrl || 'https://placehold.co/64x64/f0f0ea/aaa?text=P'}}" alt="{{item.name}}">
+
+      <div class="cart-item-info">
+        <div class="item-name">{{item.name}}</div>
+        <div class="item-price">₹{{item.price}} each</div>
+      </div>
+
+      <!-- Quantity stepper -->
+      <div class="qty-stepper">
+        <button class="qty-btn" ng-click="decrease(item)">−</button>
+        <span class="qty-val">{{item.qty}}</span>
+        <button class="qty-btn" ng-click="increase(item)">+</button>
+      </div>
+
+      <!-- Line total -->
+      <div class="item-subtotal">₹{{item.price * item.qty}}</div>
+
+      <!-- Remove button -->
+      <button class="btn-remove-item" ng-click="remove($index)" title="Remove">✕</button>
+
+    </div>
+
+    <!-- Order Summary -->
+    <div class="cart-summary" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: 500;">Shipping Address:</label>
+        <textarea ng-model="checkoutData.shippingAddress" rows="3" placeholder="Enter your full delivery address..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" required></textarea>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <div class="cart-total-label" style="font-size: 1.2em; font-weight: bold;">Total:</div>
+        <div class="cart-total-amount" style="font-size: 1.2em; font-weight: bold;">₹{{getTotal()}}</div>
+      </div>
+      <button class="btn-checkout" ng-click="checkout()" style="width: 100%; padding: 12px; font-size: 1.1em;" ng-disabled="!checkoutData.shippingAddress">Place Order</button>
+    </div>
+
+  </div>
+
+  <!-- Empty Cart -->
+  <div class="empty-state" ng-if="cart.length === 0">
+    <div class="empty-icon">🛒</div>
+    <p>Your cart is empty.</p>
+    <button class="btn-checkout" ng-click="continueShopping()">Browse Products</button>
+  </div>
+
+</div>

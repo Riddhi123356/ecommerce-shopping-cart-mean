@@ -1,0 +1,30 @@
+<!-- Register Page -->
+<div class="centered-page">
+  <div class="form-box">
+
+    <h3>Create Account</h3>
+    <p class="form-subtitle">Welcome! Enter your details to register.</p>
+
+    <div class="form-field">
+      <label>Name</label>
+      <input type="text" ng-model="user.name" placeholder="Full Name">
+    </div>
+
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" ng-model="user.email" placeholder="you@example.com">
+    </div>
+
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" ng-model="user.password" placeholder="Your password">
+    </div>
+
+    <button class="btn-form-submit" ng-click="register()">Register</button>
+
+    <p class="form-footer">
+      Already have an account? <a href="#!/login">Sign in here</a>
+    </p>
+
+  </div>
+</div>

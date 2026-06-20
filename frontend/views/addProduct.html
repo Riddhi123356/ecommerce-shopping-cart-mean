@@ -1,0 +1,49 @@
+<!-- Add / Edit Product Page (Admin only) -->
+<div class="centered-page">
+  <div class="form-box wide">
+
+    <h3>{{ editMode ? 'Edit Product' : 'Add New Product' }}</h3>
+    <p class="form-subtitle">{{ editMode ? 'Update the product details below.' : 'Fill in the details to add a new product.' }}</p>
+
+    <form ng-submit="saveProduct()">
+
+      <div class="form-field">
+        <label>Product Name *</label>
+        <input type="text" ng-model="form.name" placeholder="e.g. Wireless Headphones" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Category *</label>
+          <input type="text" ng-model="form.category" placeholder="e.g. Electronics" required>
+        </div>
+        <div class="form-field">
+          <label>Price (₹) *</label>
+          <input type="number" ng-model="form.price" placeholder="e.g. 999" min="0" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Description *</label>
+        <textarea ng-model="form.description" placeholder="Short product description..." rows="3" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Stock *</label>
+          <input type="number" ng-model="form.stock" placeholder="e.g. 50" min="0" required>
+        </div>
+        <div class="form-field">
+          <label>Image URL</label>
+          <input type="text" ng-model="form.imageUrl" placeholder="https://...">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-form-submit">
+        {{ editMode ? 'Update Product' : 'Add Product' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<!-- Admin Panel: Manage Orders -->
+<div class="page" style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+
+  <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+      <span class="admin-tag">Admin</span>
+      <h2 style="margin-top: 6px;">Manage Orders</h2>
+    </div>
+  </div>
+
+  <div class="orders-list">
+    <div ng-if="orders.length === 0" style="color:var(--muted); padding: 20px;">No orders yet.</div>
+    
+    <div style="overflow-x: auto;">
+      <table class="admin-table" style="width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);" ng-if="orders.length > 0">
+        <thead>
+          <tr style="background: #f8fafc; text-align: left; border-bottom: 2px solid #e2e8f0;">
+            <th style="padding: 15px; font-weight: 600; color: #475569;">Order ID</th>
+            <th style="padding: 15px; font-weight: 600; color: #475569;">Customer</th>
+            <th style="padding: 15px; font-weight: 600; color: #475569;">Total</th>
+            <th style="padding: 15px; font-weight: 600; color: #475569;">Current Status</th>
+            <th style="padding: 15px; font-weight: 600; color: #475569;">Update Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="order in orders" style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 15px; font-family: monospace; font-size: 0.9em; color: #64748b;">{{order._id}}</td>
+            <td style="padding: 15px;">
+              <strong>{{order.user.email}}</strong><br>
+              <span style="font-size: 0.85em; color: #777;">{{order.shippingAddress}}</span>
+            </td>
+            <td style="padding: 15px; font-weight: 500;">₹{{order.totalAmount}}</td>
+            <td style="padding: 15px;">
+              <span class="status-badge" ng-class="'status-' + order.status.toLowerCase()">{{order.status}}</span>
+            </td>
+            <td style="padding: 15px;">
+              <select ng-model="order.status" ng-change="updateOrderStatus(order._id, order.status)" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; outline: none; background: #fff;">
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

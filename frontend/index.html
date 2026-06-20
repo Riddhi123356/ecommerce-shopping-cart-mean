@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html ng-app="ecommerceApp">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Store</title>
+  <meta name="description" content="Simple online store to browse and buy products.">
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- App module -->
+  <script src="app.js"></script>
+
+  <!-- Services -->
+  <script src="services/authService.js"></script>
+  <script src="services/productService.js"></script>
+  <script src="services/cartService.js"></script>
+  <script src="services/orderService.js"></script>
+
+  <!-- Controllers -->
+  <script src="controllers/navController.js"></script>
+  <script src="controllers/authController.js"></script>
+  <script src="controllers/productController.js"></script>
+  <script src="controllers/cartController.js"></script>
+  <script src="controllers/orderController.js"></script>
+  <script src="controllers/adminController.js"></script>
+  <script src="controllers/adminOrdersController.js"></script>
+  <script src="controllers/profileController.js"></script>
+</head>
+
+<body ng-controller="navController">
+
+  <!-- ── Navbar ───────────────────────────────────────────────── -->
+  <nav class="navbar">
+
+    <div class="navbar-left">
+      <a href="#!/" class="nav-home" title="Go to Shop"><i class="fas fa-shopping-bag"></i></a>
+      <span class="nav-brand">E-Store</span>
+    </div>
+
+    <!-- Center Section for Admin -->
+    <div class="navbar-center" ng-if="isAdmin()">
+      <a href="#!/admin" class="nav-btn">
+        <i class="fas fa-clipboard-list"></i> Manage Products
+      </a>
+      <a href="#!/admin-orders" class="nav-btn">
+        <i class="fas fa-boxes"></i> Manage Orders
+      </a>
+    </div>
+
+    <!-- Center Section for Users -->
+    <div class="navbar-center" ng-if="!isAdmin()">
+      <a href="#!/" class="nav-btn">
+        <i class="fas fa-store"></i> Shop
+      </a>
+      <a href="#!/cart" class="nav-btn">
+        <i class="fas fa-shopping-cart"></i> Cart
+        <span class="cart-count" ng-if="getCartCount() > 0">{{getCartCount()}}</span>
+      </a>
+      <a href="#!/orders" class="nav-btn" ng-if="isLoggedIn()">
+        <i class="fas fa-box"></i> Orders
+      </a>
+    </div>
+
+    <div class="navbar-right">
+      <a href="#!/profile" class="nav-btn" ng-if="isLoggedIn()">
+        <i class="fas fa-user-circle"></i> Profile
+      </a>
+      <button class="nav-btn" ng-click="handleAuth()" ng-if="!isLoggedIn()">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- ── Toast Notifications ──────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ── Page Content ─────────────────────────────────────────── -->
+  <div ng-view></div>
+
+</body>
+
+</html>

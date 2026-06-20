@@ -1,0 +1,33 @@
+<div class="orders-page" style="max-width: 800px; margin: 40px auto; padding: 20px;">
+  <h2>My Orders</h2>
+  
+  <div ng-if="orders.length === 0" class="empty-state" style="text-align: center; padding: 40px;">
+    <div class="empty-icon" style="font-size: 48px; margin-bottom: 20px;">📦</div>
+    <p>You haven't placed any orders yet.</p>
+    <button class="btn-checkout" ng-click="continueShopping()" style="margin-top: 15px; padding: 10px 20px; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Browse Products</button>
+  </div>
+
+  <div class="order-card" ng-repeat="order in orders" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fff;">
+    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+      <div>
+        <strong>Order ID:</strong> {{order._id}}<br>
+        <small style="color: #666;">Placed on: {{order.createdAt | date:'medium'}}</small>
+      </div>
+      <div style="text-align: right;">
+        <span class="status-badge" ng-class="'status-' + order.status.toLowerCase()">{{order.status}}</span><br>
+        <strong style="display: block; margin-top: 5px;">Total: ₹{{order.totalAmount}}</strong>
+      </div>
+    </div>
+    
+    <div>
+      <div ng-repeat="item in order.items" style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9em;">
+        <span>{{item.quantity}}x {{item.product.name}}</span>
+        <span>₹{{item.price * item.quantity}}</span>
+      </div>
+    </div>
+    
+    <div style="margin-top: 10px; font-size: 0.85em; color: #555;">
+      <strong>Shipping to:</strong> {{order.shippingAddress}}
+    </div>
+  </div>
+</div>

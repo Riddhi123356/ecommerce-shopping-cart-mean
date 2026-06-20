@@ -1,0 +1,72 @@
+<!-- Admin Panel: Manage Products -->
+<div class="page">
+
+  <div class="admin-header">
+    <div>
+      <span class="admin-tag">Admin</span>
+      <h2 style="margin-top: 6px;">Manage Products</h2>
+    </div>
+    <a href="#!/add-product" class="nav-btn nav-btn-primary">+ Add Product</a>
+  </div>
+
+  <!-- Filters -->
+  <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+    <input type="text" ng-model="searchQuery" placeholder="Search products..." style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.95rem;">
+    <select ng-model="selectedCategory" style="padding: 10px; min-width: 180px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.95rem; background: var(--surface); cursor: pointer;">
+      <option value="">All Categories</option>
+      <option ng-repeat="cat in categories" value="{{cat}}">{{cat}}</option>
+    </select>
+  </div>
+
+  <!-- Product Grid with Edit/Delete -->
+  <div class="product-grid">
+
+    <div class="product-card" ng-repeat="p in products | filter:filterProducts">
+
+      <!-- Display Mode -->
+      <div ng-if="editingId !== p._id">
+
+        <img ng-src="{{p.imageUrl || 'https://placehold.co/400x240/f0f0ea/aaa?text=Product'}}" alt="{{p.name}}">
+
+        <div class="card-body">
+          <div class="card-category">{{p.category}}</div>
+          <div class="card-name" title="{{p.name}}">{{p.name}}</div>
+          <div class="card-price">₹{{p.price}}</div>
+          <div class="card-stock">Stock: {{p.stock}}</div>
+
+          <button class="btn btn-warning" ng-click="startEdit(p)">Edit</button>
+          <button class="btn btn-danger"  ng-click="deleteProduct(p._id)">Delete</button>
+        </div>
+
+      </div>
+
+      <!-- Inline Edit Mode -->
+      <div ng-if="editingId === p._id" class="card-body">
+
+        <p style="font-size:0.8rem; font-weight:600; color:var(--primary); margin-bottom:10px;">Editing Product</p>
+
+        <div class="edit-form">
+          <input ng-model="editProduct.name"     placeholder="Name">
+          <input ng-model="editProduct.category" placeholder="Category">
+          <input ng-model="editProduct.price"    placeholder="Price" type="number">
+          <input ng-model="editProduct.stock"    placeholder="Stock" type="number">
+          <input ng-model="editProduct.imageUrl" placeholder="Image URL">
+
+          <div class="edit-form-actions">
+            <button class="btn btn-success"   ng-click="updateProduct(p._id)">Save</button>
+            <button class="btn btn-secondary" ng-click="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty state -->
+    <p ng-if="products.length === 0" style="color:var(--muted); grid-column:1/-1;">
+      No products yet. Click "Add Product" to get started.
+    </p>
+
+  </div>
+
+</div>
